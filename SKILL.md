@@ -1,6 +1,11 @@
 ---
 name: cloudflare-dns-updater
 description: "Creates or updates a proxied Cloudflare DNS A record. Use when you need to programmatically point a subdomain to an IP address. Takes record name, zone name, and IP address as input."
+metadata:
+  openclaw:
+    requires:
+      bins: ["python3"]
+      python: ["requests"]
 ---
 
 # Cloudflare DNS Updater
