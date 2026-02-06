@@ -24,8 +24,8 @@ The core logic is handled by the `update-record.py` script.
 
 ### **Inputs (Command-Line Arguments)**
 
-- `--zone`: (Required) The root domain name. Example: `994431.xyz`
-- `--record`: (Required) The name of the record (subdomain). Use `@` for the root domain itself. Example: `n8n`
+- `--zone`: (Required) The root domain name. Example: `example.com`
+- `--record`: (Required) The name of the record (subdomain). Use `@` for the root domain itself. Example: `www`
 - `--ip`: (Required) The IPv4 address to point the record to.
 - `--proxied`: (Optional) Boolean (`true` or `false`) to set the Cloudflare proxy status. Defaults to `true`.
 
@@ -49,14 +49,14 @@ To use this skill, follow these steps:
 
 ### **Example Usage**
 
-**User Request:** "Point n8n.994431.xyz to the server's public IP."
+**User Request:** "Point www.example.com to the server's public IP."
 
 **AI's Thought Process:**
 1.  The user wants to update a DNS record on Cloudflare. The `cloudflare-dns-updater` skill is perfect for this.
 2.  I will use the `update-record.py` script.
 3.  I need the zone, record name, and IP.
-    - Zone: `994431.xyz`
-    - Record: `n8n`
+    - Zone: `example.com`
+    - Record: `www`
     - IP: I need to find the server's public IP first. I can use `curl -s https://ipv4.icanhazip.com/`.
 4.  I will first get the IP, then construct the final command.
 5.  I will execute the command and report the outcome.
@@ -68,8 +68,8 @@ PUBLIC_IP=$(curl -s https://ipv4.icanhazip.com/)
 
 # Step 2: Run the skill's script
 python3 skills/cloudflare-dns-updater/scripts/update-record.py \
-  --zone "994431.xyz" \
-  --record "n8n" \
+  --zone "example.com" \
+  --record "www" \
   --ip "$PUBLIC_IP"
 ```
 
